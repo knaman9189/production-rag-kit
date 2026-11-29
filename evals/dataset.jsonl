@@ -1,0 +1,28 @@
+{"q": "How much does the Team plan cost per month?", "source": "billing.md", "expect": ["$99"]}
+{"q": "What discount do I get for paying annually?", "source": "billing.md", "expect": ["15%"]}
+{"q": "Where can I download old invoices?", "source": "billing.md", "expect": ["Invoices"]}
+{"q": "What happens if my card payment keeps failing?", "source": "billing.md", "expect": ["read-only"]}
+{"q": "Is any data deleted when the workspace goes read-only after a failed payment?", "source": "billing.md", "expect": ["No data is deleted"]}
+{"q": "Can I get my money back on an annual plan after two weeks?", "source": "refunds.md", "expect": ["30 days"]}
+{"q": "Is there a fee for refunding an annual plan after 30 days?", "source": "refunds.md", "expect": ["10%"]}
+{"q": "How long until a refund reaches my card?", "source": "refunds.md", "expect": ["5 to 10 business days"]}
+{"q": "Do you refund partial months on monthly subscriptions?", "source": "refunds.md", "expect": ["not refunded"]}
+{"q": "Which identity providers work with SAML SSO?", "source": "security.md", "expect": ["Okta"]}
+{"q": "Is SCIM provisioning included in the Team plan?", "source": "security.md", "expect": ["Enterprise plan only"]}
+{"q": "Can members use SMS codes for 2FA?", "source": "security.md", "expect": ["not supported"]}
+{"q": "How is data encrypted at rest?", "source": "security.md", "expect": ["AES-256"]}
+{"q": "What is the API rate limit on the Starter plan?", "source": "api.md", "expect": ["60 requests per minute"]}
+{"q": "What does error NW-4031 mean?", "source": "api.md", "expect": ["permission"]}
+{"q": "How do I verify that a webhook really came from Northwind?", "source": "api.md", "expect": ["HMAC-SHA256"]}
+{"q": "How many times are failed webhooks retried?", "source": "api.md", "expect": ["8 times"]}
+{"q": "Can I restore a project I deleted last week?", "source": "data-retention.md", "expect": ["30 days"]}
+{"q": "How often are backups taken?", "source": "data-retention.md", "expect": ["every 6 hours"]}
+{"q": "Can my workspace be hosted in the EU?", "source": "data-retention.md", "expect": ["Frankfurt"]}
+{"q": "How long do teammate invitations stay valid?", "source": "onboarding.md", "expect": ["7 days"]}
+{"q": "Do viewers need a paid seat?", "source": "onboarding.md", "expect": ["do not use a paid seat"]}
+{"q": "What is the maximum CSV import size?", "source": "onboarding.md", "expect": ["50 MB"]}
+{"q": "Does Northwind offer a mobile app for iPhone?", "source": null, "expect": []}
+{"q": "Who is the CEO of Northwind?", "source": null, "expect": []}
+{"q": "Can I pay my invoice with Bitcoin?", "source": null, "expect": []}
+{"q": "What is the capital of Australia?", "source": null, "expect": []}
+{"q": "Is there a free trial for the Starter plan?", "source": null, "expect": []}
