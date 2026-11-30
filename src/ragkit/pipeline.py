@@ -45,8 +45,12 @@ class RAGPipeline:
 
     # ---- ingestion -------------------------------------------------------
     def ingest_text(self, text: str, source: str) -> list[Chunk]:
-        chunks = chunk_document(text, source, self.max_chars)
-        self.retriever.add(chunks)
+        """Idempotent: re-ingesting the same document adds no duplicate chunks.
+        (Before this, re-running ingestion doubled every chunk and skewed BM25 scores.)"""
+        known = {c.id for c in self.retriever.chunks}
+        chunks = [c for c in chunk_document(text, source, self.max_chars) if c.id not in known]
+        if chunks:
+            self.retriever.add(chunks)
         return chunks
 
     def ingest_dir(self, path: str | Path, pattern: str = "*.md") -> int:

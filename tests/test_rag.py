@@ -80,3 +80,10 @@ def test_api():
     assert c.get("/health").json()["chunks"] > 0
     body = c.post("/ask", json={"question": "How often are backups taken?"}).json()
     assert "6 hours" in body["text"] and body["citations"]
+
+
+def test_reingesting_is_idempotent():
+    p = pipe()
+    before = len(p.retriever.chunks)
+    added = p.ingest_dir(ROOT / "data/docs")
+    assert added == 0 and len(p.retriever.chunks) == before
