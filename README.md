@@ -79,15 +79,22 @@ For the API server, set `RAG_LLM_MODEL`, `RAG_LLM_BASE_URL`, `OPENAI_API_KEY` an
 
 ## How it works
 
-```
-docs ─► chunk (headings → paragraphs → sentences, with overlap, source + section + offsets)
-     ─► index: BM25 + vectors
-question ─► BM25 top-20 ┐
-         ─► vector top-20┴► Reciprocal Rank Fusion ─► top-k
-         ─► grounding check (IDF-weighted coverage of the question) ── fail ─► refuse
-         ─► LLM with numbered sources, must cite [n]
-         ─► validate citations ── none valid ─► refuse
-         ─► answer + citations (source, section, snippet)
+```mermaid
+flowchart TD
+    D[Documents] --> C[Chunk by heading, paragraph, sentence<br/>with overlap + source/section/offsets]
+    C --> I[(BM25 index + vector index)]
+    Q[Question] --> B[BM25 top-20]
+    Q --> V[Vector top-20]
+    I -.-> B
+    I -.-> V
+    B --> F[Reciprocal Rank Fusion -> top-k]
+    V --> F
+    F --> G{Grounding check<br/>does the context cover the question?}
+    G -- no --> X[Refuse: I don't know]
+    G -- yes --> L[LLM with numbered sources<br/>must cite n]
+    L --> K{Citations valid?}
+    K -- no --> X
+    K -- yes --> A[Answer + citations<br/>source, section, snippet]
 ```
 
 ## Production checklist (what I'd add for a real deployment)
